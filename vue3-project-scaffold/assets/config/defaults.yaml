@@ -1,0 +1,47 @@
+# 空项目生成偏好，不作为应用运行时配置
+framework: Vue 3
+language: TypeScript
+bundler: Vite
+package_manager: pnpm
+ui_library: ant-design-vue
+icons: '@ant-design/icons-vue'
+api:
+  root: src/api
+  entry: index.ts
+  contracts: types.ts
+stores:
+  root: src/stores
+  entry: index.ts
+  style: setup
+  split: by_responsibility
+design_mode: auto
+workflow: prototype_first
+data_source:
+  default: real
+  scope: operation
+  mock_registry: mock/routes.ts
+  temporary_directory: mock
+  fallback: false
+  storage: memory
+  roles: []
+  resources: []
+environments:
+  development: { file: .env.development, command: pnpm dev }
+  test: { file: .env.test, command: pnpm build:test, output: dist-test }
+  production: { file: .env.production, command: pnpm build, output: dist }
+style_root: src/assets/style
+style_format: scss
+instructions: AGENTS.md
+line_warnings:
+  shared_component: 150
+  view: 200
+  business_component: 200
+  composable: 200
+  store: 150
+  api: 150
+  api_types: 200
+  scss_review: 200
+responsive_widths: [1920, 1440, 1280, 1024, 768, 375, 320]
+viewports:
+  desktop: [1440, 900]
+  mobile: [375, 812]

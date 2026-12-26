@@ -1,6 +1,6 @@
 # jfeng2048-dev-skills
 
-[JFeng2048/jfeng2048-dev-skills](https://github.com/JFeng2048/jfeng2048-dev-skills) 收录了一组可按需安装的开发技能，覆盖数据库设计、Go 和 FastAPI 后端、原生移动应用、Wails 桌面应用与界面设计。
+[JFeng2048/jfeng2048-dev-skills](https://github.com/JFeng2048/jfeng2048-dev-skills) 收录了一组可按需安装的开发技能，覆盖数据库设计、Go 和 FastAPI 后端、Vue 3 前端、原生移动应用、Wails 桌面应用与界面设计。
 
 ## 快速安装
 
@@ -14,15 +14,16 @@ npx skills add JFeng2048/jfeng2048-dev-skills/database-schema-designer -a codex
 
 加上 `-g` 可以安装到用户级。省略 `-a codex` 可以在安装时选择其他客户端。安装示例使用 [skills CLI](https://github.com/vercel-labs/skills) 的 `1.12.1` 版。
 
-本页的远程命令均指向主仓库的默认分支。如果你正在阅读 fork，尚未合并的技能可以在包含该技能的本地仓库根目录安装，例如 `npx skills add ./sql-to-gin-restfulapi-scaffold`。
+本页的远程命令均指向主仓库的默认分支。如果你正在阅读 fork，尚未合并的技能可以在包含该技能的本地仓库根目录安装，例如 `npx skills add ./sql-to-go-restfulapi-scaffold`。
 
 ## 技能目录
 
 | 技能 | 适合的任务 |
 | --- | --- |
 | [database-schema-designer](database-schema-designer/SKILL.md) | 从业务需求设计表、索引和约束，生成建表 SQL 与数据库设计文档 |
-| [sql-to-gin-restfulapi-scaffold](sql-to-gin-restfulapi-scaffold/SKILL.md) | 从 MySQL 或 PostgreSQL 生成 Go API，支持跨表查询、软删除、JWT、多语言响应和 Swagger |
+| [sql-to-go-restfulapi-scaffold](sql-to-go-restfulapi-scaffold/README.md) | Go 三层 API，支持 net/http 或 Gin 搭配 sqlc 或 GORM、MySQL / PostgreSQL、Zerolog、Goose 迁移、跨表事务与只读查询 |
 | [sql-to-fastapi-restfulapi-scaffold](sql-to-fastapi-restfulapi-scaffold/SKILL.md) | 从建表 SQL 生成 FastAPI 项目，按表结构变更同步接口、测试与文档 |
+| [vue3-project-scaffold](vue3-project-scaffold/README.md) | 使用 Ant Design Vue 搭建 Vue 3 前端，按模块组织 API 与 Pinia，逐接口联调并验证响应式布局 |
 | [prototype-to-android-native-app](prototype-to-android-native-app%28Fragmject%29/SKILL.md) | 从 HTML、设计稿或 PRD 生成 Kotlin 和 Jetpack Compose 多模块工程 |
 | [prototype-to-ios-native-app](prototype-to-ios-native-app%28AwesomeSwift%29/SKILL.md) | 从原型生成 SwiftUI 工程，包含路由、网络层与模拟数据 |
 | [wails-app-dev](wails-app-dev/SKILL.md) | 开发、打包和排查 Wails 桌面应用，处理窗口、安装器与多语言问题 |
@@ -35,8 +36,9 @@ npx skills add JFeng2048/jfeng2048-dev-skills/database-schema-designer -a codex
 
 ```bash
 npx skills add JFeng2048/jfeng2048-dev-skills/database-schema-designer
-npx skills add JFeng2048/jfeng2048-dev-skills/sql-to-gin-restfulapi-scaffold
+npx skills add JFeng2048/jfeng2048-dev-skills/sql-to-go-restfulapi-scaffold
 npx skills add JFeng2048/jfeng2048-dev-skills/sql-to-fastapi-restfulapi-scaffold
+npx skills add JFeng2048/jfeng2048-dev-skills/vue3-project-scaffold
 npx skills add "JFeng2048/jfeng2048-dev-skills/prototype-to-android-native-app(Fragmject)"
 npx skills add "JFeng2048/jfeng2048-dev-skills/prototype-to-ios-native-app(AwesomeSwift)"
 npx skills add JFeng2048/jfeng2048-dev-skills/wails-app-dev
@@ -72,9 +74,16 @@ $database-schema-designer 为部门与员工管理系统设计 PostgreSQL 表。
 ```
 
 ```text
-$sql-to-gin-restfulapi-scaffold 读取 schema.sql 和 database-design.md，
+$sql-to-go-restfulapi-scaffold 读取 schema.sql 和 database-design.md，
 生成 Go API。员工列表支持按部门名称和状态分页筛选，
 并为部门删除限制补齐测试和 Swagger 文档。
+```
+
+Vue 前端可独立从设计稿、需求或已有项目开始。
+
+```text
+$vue3-project-scaffold 根据我的原型在 ./web 创建 Vue 3 项目。
+复用组件，集中管理样式，按实际页面整理设计约定和接口需求。
 ```
 
 ## 本地开发

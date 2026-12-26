@@ -1,0 +1,31 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-inline: var(--gutter);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+
+  strong {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font: 700 1.4rem var(--display);
+  }
+
+  .language {
+    flex: none;
+    max-inline-size: 50%;
+    overflow-wrap: anywhere;
+    margin-inline-start: auto;
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+  }
+}
+
+@media (width <= 420px) {
+  .site-header {
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,4 @@
+# Use the prebuilt watcher on supported platforms.
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
